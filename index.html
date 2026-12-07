@@ -1729,6 +1729,18 @@ body.mode-basic .rev-ans { background: #EEEDE9; border-color: #C9C7C0; }
 .rev-qcard .answer-panel .rev-ans-name { margin-top: 2px; }
 .rev-ng-go { display: block; width: 100%; margin-top: 8px; }
 
+/* 逆引きドリル：途中でやめる・続きから再開（2026/12/7） */
+.rev-nav-btns { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.complete-card .stamp-big.rev-stop-stamp { color: #8A7A55; border-color: #8A7A55; }
+.goal-pace-go.rev-resume { margin-bottom: 10px; background: #4F6B42; border-color: #4F6B42; }
+body.mode-basic .goal-pace-go.rev-resume { background: #6B6B66; border-color: #6B6B66; }
+/* 6つ並ぶと320px幅で「直前ノート」が2行に割れるので、狭い画面では幅を中身に合わせて分け合う（2026/12/7） */
+@media (max-width: 360px) {
+  .top-nav-btn { flex: 1 1 auto; white-space: nowrap; padding: 8px 2px; font-size: 10px; }
+  .rev-qcard .progress-text { white-space: nowrap; }
+  .rev-nav-btns .btn { padding-left: 12px; padding-right: 12px; }
+}
+
 </style>
 </head>
 <body>
@@ -1748,6 +1760,7 @@ body.mode-basic .rev-ans { background: #EEEDE9; border-color: #C9C7C0; }
 
   <div class="top-nav-row">
     <button class="top-nav-btn primary" id="cheatsheetLink"><span class="top-nav-icon">📌</span>直前ノート</button>
+    <button class="top-nav-btn primary" id="reverseLink"><span class="top-nav-icon">🔎</span>逆引き</button>
     <button class="top-nav-btn" id="memoLink"><span class="top-nav-icon">📝</span>Memo</button>
     <button class="top-nav-btn" id="driveSyncBtn"><span class="top-nav-icon">☁️</span><span id="driveSyncLabel">BackUp</span></button>
     <button class="top-nav-btn" id="driveRestoreBtn"><span class="top-nav-icon">📥</span><span id="driveRestoreLabel">復元</span></button>
@@ -32395,7 +32408,7 @@ const SECTION_OF_QUESTION = {"「世界遺産とは、地球の品位を守る�
 // ビルド時に生成（tools/page_site_counts.json）。紙面の見出しの丸の上端の y（60dpi の画素）。
 const PAGE_SITE_ICONS = {"下100":[47],"下101":[48],"下102":[204],"下103":[48,272],"下104":[47],"下105":[47],"下106":[47,270],"下107":[49],"下108":[48],"下109":[46,269],"下110":[202],"下112":[47],"下113":[46],"下114":[46],"下116":[47],"下117":[48,271],"下118":[204],"下122":[48],"下124":[48],"下125":[48,271],"下126":[44,267],"下127":[46],"下128":[202],"下130":[48],"下131":[47],"下132":[48,270],"下133":[49,271],"下134":[48,271],"下135":[46],"下136":[202],"下140":[47],"下142":[47],"下143":[49],"下144":[47,270],"下145":[47],"下146":[47,270],"下147":[49],"下148":[46],"下149":[49],"下150":[204],"下154":[47],"下156":[47],"下158":[45],"下159":[48],"下16":[202],"下160":[47],"下161":[46,269],"下162":[47],"下163":[47],"下164":[48],"下165":[49,271],"下166":[48,271],"下167":[48],"下168":[203],"下172":[47],"下173":[47,270],"下174":[47,270],"下175":[47,269],"下176":[202],"下177":[48],"下178":[47],"下180":[47],"下181":[50,273],"下182":[48],"下183":[48],"下184":[203],"下185":[48],"下186":[48,271],"下187":[50,274],"下188":[46,268],"下189":[47,270],"下190":[46,269],"下191":[47,270],"下192":[203],"下196":[48],"下198":[48,271],"下199":[48,271],"下2":[378,426],"下20":[47],"下200":[48],"下202":[48],"下204":[47],"下205":[47],"下206":[203],"下208":[47],"下210":[46],"下211":[46],"下212":[47],"下213":[50],"下214":[49],"下215":[48],"下216":[203],"下217":[49,271],"下218":[48],"下219":[50,273],"下22":[48],"下220":[48],"下221":[47],"下222":[46],"下224":[202],"下228":[49],"下23":[49,271],"下230":[48],"下232":[49],"下233":[48,271],"下234":[47],"下236":[203],"下237":[48,271],"下238":[47],"下239":[47],"下24":[47,270],"下240":[203],"下242":[46],"下243":[48],"下244":[49],"下245":[48,271],"下246":[47],"下248":[48],"下249":[48],"下25":[47],"下250":[48],"下251":[49],"下252":[47],"下254":[48,271],"下255":[48,271],"下256":[48,271],"下257":[47],"下258":[203],"下26":[47,270],"下260":[48],"下262":[49],"下263":[48],"下264":[48],"下265":[49,272],"下266":[203],"下268":[48],"下269":[47],"下27":[47,270],"下270":[47],"下271":[46],"下272":[47],"下273":[48],"下274":[49],"下275":[47,270],"下276":[48,272],"下277":[50,272],"下278":[50,273],"下279":[48],"下28":[204],"下280":[204],"下282":[48],"下283":[49],"下284":[47,270],"下285":[47],"下286":[47,270],"下287":[47,269],"下288":[47,270],"下289":[47],"下290":[47],"下291":[48,271],"下292":[48],"下293":[48,271],"下294":[205],"下295":[49],"下296":[49],"下297":[49],"下298":[204],"下299":[49,272],"下304":[203],"下305":[47,270],"下306":[48],"下307":[47],"下308":[47,271],"下309":[49],"下310":[206],"下311":[271],"下312":[47],"下313":[49],"下314":[49],"下315":[49,272],"下316":[204],"下317":[47,270],"下318":[47],"下32":[47],"下320":[47],"下321":[47],"下322":[204],"下324":[49,272],"下325":[48],"下326":[205],"下327":[48],"下328":[47],"下329":[48,270],"下330":[48],"下331":[48,271],"下332":[204],"下333":[47],"下334":[47],"下335":[48],"下336":[48,270],"下337":[47,270],"下338":[203],"下34":[46,269],"下340":[48],"下341":[49],"下342":[50],"下343":[49],"下344":[49],"下345":[48],"下346":[49],"下347":[49],"下348":[48],"下35":[48],"下350":[47],"下351":[47],"下352":[47],"下353":[47],"下354":[204],"下355":[47],"下356":[49,272],"下357":[50],"下358":[50],"下36":[49,272],"下360":[49],"下361":[48],"下362":[49],"下363":[49],"下364":[205],"下365":[47,270],"下366":[47],"下367":[46],"下368":[203],"下369":[47],"下37":[46,269],"下370":[48,270],"下371":[47,270],"下372":[48],"下374":[50,273],"下375":[49],"下376":[49,272],"下377":[49,272],"下378":[50,272],"下379":[49,272],"下38":[46],"下380":[204],"下381":[47],"下382":[47],"下384":[48,271],"下385":[46],"下386":[47,270],"下387":[46],"下388":[48],"下389":[50,273],"下39":[49],"下390":[50,273],"下391":[49,271],"下392":[49],"下393":[48],"下394":[49,272],"下395":[50,273],"下396":[49],"下397":[47],"下398":[203],"下399":[46],"下40":[48,271],"下400":[47,271],"下401":[47,270],"下402":[48,271],"下403":[46],"下404":[48,271],"下405":[51,273],"下406":[207],"下407":[48],"下408":[48],"下409":[49,273],"下41":[48,270],"下410":[206],"下411":[49],"下412":[49],"下413":[47],"下414":[47,270],"下415":[47],"下416":[48],"下417":[48,271],"下418":[205],"下419":[48],"下42":[46,269],"下420":[50,273],"下421":[48],"下422":[50],"下423":[48,271],"下424":[49,272],"下425":[48],"下426":[48,271],"下427":[48],"下428":[48,271],"下429":[49,272],"下43":[46,269],"下430":[48],"下431":[47,270],"下432":[204],"下433":[47],"下434":[48],"下435":[48],"下436":[49],"下437":[49],"下438":[51,274],"下439":[49],"下44":[47],"下440":[50],"下441":[49,272],"下442":[50,272],"下443":[49],"下444":[50],"下445":[47],"下448":[203],"下450":[48],"下451":[48],"下452":[205],"下454":[51],"下455":[48],"下456":[204],"下458":[49],"下459":[51],"下46":[48],"下460":[205],"下461":[47],"下462":[204],"下464":[49],"下466":[49],"下467":[47],"下468":[205],"下47":[46,269],"下470":[50],"下472":[49,272],"下473":[49],"下474":[206],"下475":[50],"下476":[50],"下477":[47],"下478":[204],"下479":[47],"下48":[202],"下480":[48],"下481":[48,271],"下482":[48],"下483":[46],"下50":[47],"下51":[49],"下52":[47],"下53":[47],"下54":[47,270],"下55":[49,272],"下56":[47,232,356],"下57":[48,271],"下58":[203],"下60":[47],"下61":[48,233,357],"下62":[47,232,356],"下63":[48,271],"下64":[202],"下66":[48],"下67":[47],"下68":[47,269],"下69":[48,271],"下70":[48],"下71":[47],"下72":[47],"下73":[48,270],"下74":[46,269],"下75":[49,272],"下76":[47,233,357],"下77":[47],"下78":[203],"下80":[47],"下82":[46],"下83":[270],"下84":[47],"下85":[48],"下86":[48],"下87":[49],"下88":[48],"下89":[49],"下90":[47],"下91":[49],"下92":[47,270],"下93":[47],"下94":[47],"下95":[47,270],"下96":[47,270],"下97":[48],"下98":[204],"下99":[47,270],"中100":[50],"中101":[48,271],"中102":[48,272],"中103":[48,271],"中104":[204],"中108":[48,271],"中109":[48,271],"中110":[48],"中112":[48],"中113":[48,271],"中114":[203],"中116":[49],"中118":[50],"中119":[49,271],"中120":[49,271],"中121":[48,271],"中122":[48],"中123":[50,273],"中124":[48],"中125":[48,233,357],"中126":[203],"中130":[48],"中131":[48,271],"中132":[48],"中133":[48],"中134":[205],"中136":[49],"中137":[49],"中138":[49,272],"中139":[48,271],"中140":[49,272],"中141":[47,270],"中142":[48],"中143":[47],"中144":[47],"中145":[46,269],"中146":[47,233,356],"中147":[48,271],"中148":[203],"中150":[50,273],"中151":[49,235,359],"中152":[204],"中154":[49,272],"中155":[49,272],"中156":[49,271],"中157":[47,269],"中158":[202],"中159":[47],"中160":[47,270],"中161":[48,271],"中162":[47,270],"中163":[47,270],"中164":[48,271],"中165":[49,272],"中166":[205],"中167":[48],"中168":[48,271],"中169":[48,271],"中170":[48,271],"中171":[50,273],"中172":[48],"中173":[48,272],"中174":[203],"中175":[47,269],"中176":[47,270],"中177":[47,270],"中178":[203],"中179":[47,270],"中18":[203],"中180":[48,271],"中181":[48,271],"中182":[49],"中183":[48,271],"中184":[204],"中185":[48,271],"中186":[48,272],"中187":[49,272],"中188":[204],"中190":[47],"中191":[46],"中192":[47],"中193":[47,270],"中194":[47,270],"中195":[48,271],"中196":[50,273],"中197":[47,270],"中198":[47,270],"中199":[48,233,357],"中2":[378,426],"中200":[203],"中202":[47],"中203":[47,270],"中204":[47,270],"中205":[48],"中206":[48],"中207":[48,271],"中208":[204],"中209":[48],"中210":[47,270],"中211":[48,270],"中212":[48,271],"中213":[49,272],"中214":[203],"中215":[49],"中216":[47,271],"中217":[49,272],"中218":[48,270],"中219":[48],"中22":[51,274],"中220":[203],"中221":[48,271],"中222":[48],"中223":[47],"中224":[48,272],"中225":[47],"中226":[48,271],"中227":[48,272],"中228":[48],"中229":[48,271],"中23":[49,272],"中230":[48],"中231":[48,271],"中232":[47,270],"中233":[48,271],"中234":[48,271],"中235":[48,271],"中236":[49,272],"中237":[48],"中238":[48],"中239":[48,270],"中24":[50],"中240":[48,271],"中242":[203],"中244":[49],"中246":[48],"中248":[47],"中249":[47],"中25":[50],"中250":[48],"中251":[49,271],"中252":[49,271],"中253":[48,271],"中254":[203],"中256":[48,272],"中257":[48],"中258":[48,270],"中259":[48],"中26":[48,271],"中260":[48,271],"中261":[49,271],"中262":[203],"中264":[48],"中265":[47,270],"中266":[48,234,357],"中267":[48],"中268":[204],"中269":[47,270],"中27":[50,273],"中270":[49,271],"中271":[48,234,358],"中272":[204],"中274":[47,270],"中275":[48],"中276":[48,271],"中277":[49,234,358],"中278":[203],"中279":[48,271],"中28":[50,273],"中280":[47,270],"中281":[48,271],"中282":[204],"中284":[48],"中285":[47],"中286":[49,272],"中287":[48,233,357],"中288":[204],"中289":[48,233,357],"中29":[47,233,357],"中290":[203],"中291":[48,270],"中292":[48],"中293":[49,271],"中294":[205],"中295":[47],"中296":[48],"中297":[48,270],"中298":[48],"中299":[48,271],"中30":[47],"中300":[204],"中301":[47,270],"中302":[48,271],"中303":[47,270],"中304":[47,270],"中305":[46,232,356],"中306":[202],"中308":[48,271],"中309":[48,234,358],"中31":[46,269],"中310":[204],"中312":[48,271],"中313":[48,271],"中314":[49],"中315":[49,271],"中316":[49,272],"中317":[47,270],"中318":[48],"中32":[47,270],"中320":[204],"中322":[47,270],"中323":[47,270],"中324":[48],"中325":[48],"中326":[204],"中327":[48,271],"中328":[48,271],"中329":[48,271],"中33":[47,270],"中330":[49,272],"中331":[48,271],"中332":[48],"中333":[48],"中334":[49],"中335":[47],"中336":[48,271],"中337":[47,270],"中338":[48],"中34":[49,272],"中340":[48,271],"中341":[50,273],"中342":[51,273],"中344":[205],"中345":[49,272],"中346":[49],"中348":[49,272],"中349":[47,233,357],"中35":[47,270],"中350":[203],"中352":[47],"中353":[47],"中354":[48],"中355":[48,271],"中356":[49],"中357":[48],"中358":[205],"中36":[49,272],"中360":[48],"中361":[48,271],"中362":[48,271],"中363":[48,234,357],"中364":[48,271],"中365":[48,271],"中366":[48],"中367":[47],"中368":[205],"中37":[48,271],"中370":[48],"中371":[47],"中372":[48],"中373":[50,273],"中374":[207],"中375":[49,235,358],"中376":[205],"中378":[48,272],"中379":[49,272],"中38":[205],"中380":[48],"中381":[48,271],"中382":[48,271],"中383":[47,270],"中384":[47,270],"中385":[48],"中386":[203],"中388":[49],"中389":[48],"中390":[49,272],"中391":[49],"中392":[48,271],"中393":[48,271],"中394":[48,271],"中395":[49,272],"中396":[48],"中397":[48,270],"中398":[47,271],"中399":[47,269],"中40":[48],"中400":[204],"中401":[47,270],"中402":[48],"中403":[47],"中404":[49,272],"中405":[47,233,357],"中406":[204],"中407":[49,271],"中408":[48,271],"中409":[48,271],"中41":[48,270],"中410":[206],"中411":[48],"中412":[48,271],"中413":[48,271],"中414":[47,270],"中415":[47,270],"中416":[204],"中417":[47,270],"中418":[47],"中419":[47],"中42":[48,271],"中420":[49,272],"中421":[48],"中422":[205],"中424":[48],"中425":[48],"中426":[48],"中427":[48,272],"中428":[48],"中43":[48,272],"中430":[204],"中432":[48,271],"中433":[47,269],"中434":[203],"中436":[48],"中438":[50],"中439":[49,271],"中44":[48,270],"中440":[49],"中441":[48],"中442":[49],"中443":[49,272],"中444":[204],"中446":[47],"中448":[47,270],"中449":[47,270],"中45":[48,234,357],"中450":[49,271],"中451":[47],"中452":[48],"中453":[49,272],"中454":[50,272],"中455":[48,271],"中456":[204],"中458":[48],"中459":[48,271],"中46":[48,234,357],"中460":[48,271],"中461":[47,232,356],"中462":[47],"中463":[47],"中464":[48],"中465":[46,269],"中466":[203],"中468":[47],"中469":[51,237,360],"中47":[47],"中470":[52,275],"中471":[50,272],"中472":[50],"中473":[49,272],"中474":[51],"中475":[50],"中476":[50,236,359],"中477":[46,268],"中478":[46],"中48":[48,271],"中480":[46],"中481":[46,269],"中482":[47,270],"中483":[47,233,357],"中49":[47,233,357],"中50":[47],"中52":[49],"中53":[48],"中54":[49,272],"中55":[50,273],"中56":[205],"中60":[47],"中62":[47],"中63":[47,270],"中64":[48,271],"中65":[48,271],"中66":[48],"中68":[50,272],"中69":[48,234,357],"中70":[205],"中74":[48],"中75":[48],"中76":[48,271],"中77":[49,272],"中78":[48,234,358],"中79":[48,271],"中80":[48],"中81":[48,271],"中82":[48],"中84":[49],"中85":[47,270],"中86":[204],"中87":[48],"中88":[47,270],"中89":[48,272],"中90":[48,271],"中91":[48,271],"中92":[203],"中94":[48],"中95":[48,271],"中96":[48],"中98":[48],"中99":[48,271]};
 
-const BUILD_STAMP = "2026-12-07 14:32";
+const BUILD_STAMP = "2026-12-07 21:15";
 
 
 
@@ -39712,7 +39725,15 @@ function driveTimestampName() {
   return 'progress_' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' +
     p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) +
     '_a' + (progress.answeredIds ? progress.answeredIds.length : 0) +
-    '_r' + (progress.round2Ids ? progress.round2Ids.length : 0) + '.json';
+    '_r' + (progress.round2Ids ? progress.round2Ids.length : 0) +
+    '_v' + revBackupCounts(progress).n + '-' + revBackupCounts(progress).ok + '.json';
+}
+// ★ _v は逆引きドリルで○×を付けた遺産の数と、そのうち○の数（2026/12/7・利用者「復元の記録などでも判別できるように記録できるようにしてほしい」）。
+//   逆引きドリルは設問の解答数（_a・_r）に入らないので、逆引きだけ進めたバックアップは見分けられなかった
+function revBackupCounts(pr) {
+  const m = (pr && pr.reverse && typeof pr.reverse === 'object' && !Array.isArray(pr.reverse)) ? pr.reverse : {};
+  const vals = Object.values(m);
+  return { n: vals.filter(v => v === 'o' || v === 'x').length, ok: vals.filter(v => v === 'o').length };
 }
 
 function formatDriveTimestamp(name) {
@@ -39725,13 +39746,14 @@ function formatDriveTimestamp(name) {
 // 解答済み数は後から導入したので、それ以前のファイルでは null になる（その場合だけ中身を見る）。
 function parseSnapshotMeta(name) {
   const m = /progress_(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})/.exec(name || '');
-  const a = /_a(\d+)(?:_r(\d+))?\.json$/.exec(name || '');
+  const a = /_a(\d+)(?:_r(\d+))?(?:_v(\d+)-(\d+))?\.json$/.exec(name || '');
   return {
     when: formatDriveTimestamp(name),
     // 絞り込みに使うので、ファイル名の日時をローカル時刻として復元しておく
     time: m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime() : null,
     answered: a ? Number(a[1]) : null,
     round2: a && a[2] !== undefined ? Number(a[2]) : null,
+    rev: a && a[3] !== undefined ? { n: Number(a[3]), ok: Number(a[4]) } : null,
   };
 }
 
@@ -39806,6 +39828,7 @@ function progressSignature() {
     progress.bookmarkedIds.length,
     (progress.round2Ids || []).length,
     Object.keys(progress.reverse || {}).length + ':' + Object.values(progress.reverse || {}).filter(v => v === 'o').length,
+    progress.revSession ? (progress.revSession.ids || []).length + '@' + progress.revSession.i : '',
     memos.length,
   ].join('-');
 }
@@ -39945,17 +39968,24 @@ async function fetchSnapshotCounts(fileId) {
   return {
     answered: Array.isArray(pr.answeredIds) ? pr.answeredIds.length : 0,
     round2: Array.isArray(pr.round2Ids) ? pr.round2Ids.length : 0,
+    rev: revBackupCounts(pr),
   };
 }
 
 // 復元一覧・確認の「解答済 N問」と、2周目の間は「2周目 M問」を並べる
-function snapshotCountHtml(answered, round2, showRound2) {
+// 逆引きドリルを使っている間は「逆引き N件（◯M）」も並べる
+function snapshotCountHtml(answered, round2, showRound2, rev, showRev) {
   let h = answered === null ? '<span class="restore-row-dim">確認中…</span>' : '解答済 <b>' + answered + '</b> 問';
   if (showRound2) {
     h += '<span class="restore-row-r2">' + (round2 === null ? '2周目 確認中…' : '2周目 <b>' + round2 + '</b> 問') + '</span>';
   }
+  if (showRev) {
+    h += '<span class="restore-row-r2">' + (rev === undefined ? '逆引き 確認中…' : rev === null ? '逆引き —'
+      : '逆引き <b>' + rev.n + '</b> 件（◯' + rev.ok + '）') + '</span>';
+  }
   return h;
 }
+function revLine(rev) { return rev ? '逆引き <b>' + rev.n + '</b> 件（◯' + rev.ok + '）' : ''; }
 
 // file を省略すると最新を復元する（自動復元と、従来どおりの動きのため）
 async function loadProgressFromDrive(file) {
@@ -40831,13 +40861,50 @@ function topicMatchesFilter(badge) {
 const REVERSE_REGIONS = ['日本', 'アジア', 'アフリカ', 'アメリカ', 'ヨーロッパ', 'オセアニア'];
 let reverseRegion = 'all';      // 'all' か REVERSE_REGIONS の1つ
 let reverseOnlyLeft = true;     // まだ○にしていない遺産だけ
-let revState = null;            // { ids, i, reveal, black, res: {id:'o'|'x'}, label }
+let revState = null;            // { ids, i, reveal, black, res: {id:'o'|'x'}, label, region }
 function hasReverseDrill() { return typeof REVERSE_DRILL !== 'undefined' && REVERSE_DRILL.length > 0; }
 function revProg() {
   if (!progress.reverse || typeof progress.reverse !== 'object' || Array.isArray(progress.reverse)) progress.reverse = {};
   return progress.reverse;
 }
 function revItem(id) { return REVERSE_DRILL.find(it => it.id === id) || null; }
+// ★途中の状態（出題の順番・いまの位置・今回の○×）を進捗に持つ（2026/12/7・利用者「途中で終わったらそこからまた再開できるようにして」）。
+//   progress.revSession＝{ids, i, res, label, region}。採点したら次の位置（i+1）で保存する（採点の直後に閉じても同じ遺産を出し直さない）。
+//   進捗に入れるので、Driveのバックアップ・復元にも乗る。一周したら消す
+function revSaveSession(nextI) {
+  const s = revState;
+  if (!s) { progress.revSession = null; saveProgress(); return; }
+  const i = Number.isInteger(nextI) ? nextI : s.i;
+  progress.revSession = i >= s.ids.length ? null
+    : { ids: s.ids.slice(), i: i, res: Object.assign({}, s.res), label: s.label || '', region: s.region || 'all' };
+  saveProgress();
+  saveLastSession('reverse', null, null);
+}
+// 続きがあれば返す（遺産が消えていたら外す）
+function revSavedSession() {
+  const v = progress.revSession;
+  if (!v || !Array.isArray(v.ids) || !hasReverseDrill()) return null;
+  const ok = new Set(REVERSE_DRILL.map(it => it.id));
+  const ids = v.ids.filter(id => ok.has(id));
+  const done = v.ids.slice(0, Math.max(0, Math.min(v.i | 0, v.ids.length))).filter(id => ok.has(id)).length;
+  if (done >= ids.length) return null;
+  const res = {};
+  Object.keys(v.res || {}).forEach(k => { if (ok.has(k) && (v.res[k] === 'o' || v.res[k] === 'x')) res[k] = v.res[k]; });
+  return { ids: ids, i: done, res: res, label: String(v.label || ''), region: v.region || 'all' };
+}
+function resumeReverseDrill() {
+  const v = revSavedSession();
+  if (!v) { renderReverseHome(); return; }
+  reverseRegion = v.region;
+  revState = { ids: v.ids, i: v.i, reveal: false, black: false, res: v.res, label: v.label, region: v.region };
+  renderReverseCard();
+  window.scrollTo(0, 0);
+}
+// これまでに✕だった遺産（その地域）。「間違えた遺産を答える」に使う
+function revNgIds(region) {
+  const pr = revProg();
+  return REVERSE_DRILL.filter(it => (region === 'all' || it.r === region) && pr[it.id] === 'x').map(it => it.id);
+}
 function revPool(region, onlyLeft) {
   const pr = revProg();
   return REVERSE_DRILL.filter(it => (region === 'all' || it.r === region) && (!onlyLeft || pr[it.id] !== 'o'));
@@ -40847,17 +40914,6 @@ function revCounts(region) {
   const pr = revProg();
   const all = REVERSE_DRILL.filter(it => region === 'all' || it.r === region);
   return { all: all.length, ok: all.filter(it => pr[it.id] === 'o').length, ng: all.filter(it => pr[it.id] === 'x').length };
-}
-// ホームに出す入口（1行のカード）
-function renderReverseEntry() {
-  if (!hasReverseDrill()) return '';
-  const c = revCounts('all');
-  return '<button class="rev-entry" id="reverseEntryBtn">' +
-    '<span class="rev-entry-ico">🔎</span>' +
-    '<span class="rev-entry-main"><span class="rev-entry-title">逆引きドリル</span>' +
-    '<span class="rev-entry-sub">よく出るポイントから、遺産名を答える</span></span>' +
-    '<span class="rev-entry-meta">○ ' + c.ok + '／' + c.all + '件</span>' +
-  '</button>';
 }
 // 逆引きドリルの入口画面（地域を選んで始める）
 function renderReverseHome() {
@@ -40871,19 +40927,21 @@ function renderReverseHome() {
   }).join('');
   const n = revPool(reverseRegion, reverseOnlyLeft).length;
   const c = revCounts(reverseRegion);
+  const saved = revSavedSession();
   area.innerHTML = '<div class="back-link" id="reverseBackLink">← 資産一覧に戻る</div>' +
     '<div class="story-card rev-home">' +
       '<div class="story-eyebrow">🔎 逆引きドリル</div>' +
       '<div class="rev-home-sub">その遺産の<b>よく出るポイント</b>（レベル1・2の設問を、答えを埋め込んだ文にしたもの。答えの語はレベル1が<span class="rev-red">赤字</span>・レベル2が<b>黒太字</b>）を手がかりに、<b>どの世界遺産か</b>を答えます。' +
       '遺産名は ○○○○ で伏せてあり、答えを見ると遺産名・国・種別・紙面のページが出ます。答えられなかった遺産は記録され、あとでその遺産だけ出せます。' +
       '紙面1ページ以上の遺産・時事の遺産・日本の27件、計' + REVERSE_DRILL.length + '件。</div>' +
+      (saved ? '<button class="goal-pace-go rev-resume" id="revResumeBtn">▶ 続きから再開（' + revEsc(saved.label || '') + '・' + (saved.i + 1) + '／' + saved.ids.length + '件目から）</button>' : '') +
       '<div class="rev-chips">' + chips + '</div>' +
       '<label class="rev-only"><input type="checkbox" id="revOnlyLeft"' + (reverseOnlyLeft ? ' checked' : '') + '> まだ○にしていない遺産だけ出す</label>' +
       '<div class="rev-home-stat">この範囲：○ ' + c.ok + '件・× ' + c.ng + '件・未 ' + (c.all - c.ok - c.ng) + '件（全' + c.all + '件）</div>' +
       (n > 0
-        ? '<button class="goal-pace-go" id="revStartBtn">▶ ' + n + '件を出題する（ランダム）</button>'
+        ? '<button class="goal-pace-go" id="revStartBtn">▶ ' + n + '件を出題する（ランダム）' + (saved ? '・最初から' : '') + '</button>'
         : '<div class="rev-home-done">この範囲は、すべて○です 🎉　チェックを外すと、もう一度全部を回せます。</div>') +
-      (c.ng > 0 ? '<button class="btn btn-correct rev-ng-go" id="revNgStartBtn">✕ 答えられなかった' + c.ng + '件だけ出す</button>' : '') +
+      (c.ng > 0 ? '<button class="btn btn-correct rev-ng-go" id="revNgStartBtn">✕ 間違えた遺産を答える（' + c.ng + '件）</button>' : '') +
       (c.ok + c.ng > 0 ? '<button class="rev-reset" id="revResetBtn">この範囲の○×の記録を消す</button>' : '') +
     '</div>';
   document.getElementById('reverseBackLink').onclick = () => { view = 'list'; renderList(); };
@@ -40893,8 +40951,9 @@ function renderReverseHome() {
   if (st) st.onclick = () => startReverseDrill(revPool(reverseRegion, reverseOnlyLeft).map(it => it.id),
     (reverseRegion === 'all' ? '全部' : reverseRegion));
   const ngb = document.getElementById('revNgStartBtn');
-  if (ngb) ngb.onclick = () => startReverseDrill(REVERSE_DRILL.filter(it => (reverseRegion === 'all' || it.r === reverseRegion) && revProg()[it.id] === 'x').map(it => it.id),
-    (reverseRegion === 'all' ? '全部' : reverseRegion) + '・間違えた遺産');
+  if (ngb) ngb.onclick = () => startReverseDrill(revNgIds(reverseRegion), (reverseRegion === 'all' ? '全部' : reverseRegion) + '・間違えた遺産');
+  const rsm = document.getElementById('revResumeBtn');
+  if (rsm) rsm.onclick = resumeReverseDrill;
   const rs = document.getElementById('revResetBtn');
   if (rs) rs.onclick = () => {
     if (rs.dataset.armed !== '1') { rs.dataset.armed = '1'; rs.textContent = 'もう一度押すと消します（この範囲の' + (c.ok + c.ng) + '件）'; return; }
@@ -40906,7 +40965,8 @@ function renderReverseHome() {
 }
 function startReverseDrill(ids, label) {
   if (!ids.length) { renderReverseHome(); return; }
-  revState = { ids: shuffleArray(ids.slice()), i: 0, reveal: false, black: false, res: {}, label: label };
+  revState = { ids: shuffleArray(ids.slice()), i: 0, reveal: false, black: false, res: {}, label: label, region: reverseRegion };
+  revSaveSession(0);
   renderReverseCard();
 }
 function revQuestionByText() {
@@ -41023,10 +41083,15 @@ function renderReverseCard() {
       '</div>' +
       '<div class="nav-row">' +
         '<span class="progress-text">残り ' + (s.ids.length - s.i - 1) + ' 件</span>' +
-        '<button class="btn btn-outline" id="revSkipBtn">スキップ</button>' +
+        '<span class="rev-nav-btns">' +
+          '<button class="btn btn-outline" id="revStopBtn">途中でやめる</button>' +
+          '<button class="btn btn-outline" id="revSkipBtn">スキップ</button>' +
+        '</span>' +
       '</div>' +
     '</div>';
+  // 途中でやめても、この遺産から再開できる（採点済みなら次の遺産から）
   document.getElementById('reverseBackLink').onclick = () => renderReverseHome();
+  document.getElementById('revStopBtn').onclick = () => { renderReverseDone(true); window.scrollTo(0, 0); };
   const showMore = () => {
     area.querySelectorAll('.rev-pt-hide').forEach(el => el.classList.remove('rev-pt-hide'));
     const bb = document.getElementById('revBlackBtn');
@@ -41065,6 +41130,7 @@ function renderReverseCard() {
   });
   const next = () => {
     s.i++;
+    revSaveSession();
     renderReverseCard();
     const card = document.getElementById('revCard') || document.querySelector('.complete-card');
     if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' });
@@ -41072,7 +41138,7 @@ function renderReverseCard() {
   const grade = v => {
     revProg()[it.id] = v;
     s.res[it.id] = v;
-    saveProgress();
+    revSaveSession(s.i + 1);
     if (v === 'o') document.getElementById('stampMark').classList.add('pop');
     else document.getElementById('stampMark').classList.remove('pop');
     const col = v === 'o' ? '#4F6B42' : '#9B3B2E';
@@ -41090,34 +41156,51 @@ function renderReverseCard() {
   document.getElementById('revNgBtn').onclick = () => grade('x');
   document.getElementById('revSkipBtn').onclick = next;
 }
-// 一周したら、通常のクイズと同じ「了」の画面。今回間違えた遺産だけもう一度・続き（まだ○にしていない遺産）を出す
-function renderReverseDone() {
+// 一周したら、通常のクイズと同じ「了」の画面。今回間違えた遺産だけもう一度・続き（まだ○にしていない遺産）を出す。
+// stopped＝「途中でやめる」を押したとき。続きは進捗（revSession）に残っているので、ここからも逆引きドリルの最初の画面からも再開できる
+function renderReverseDone(stopped) {
+  view = 'reverse';
   const area = document.getElementById('mainArea');
   const s = revState || { res: {}, ids: [] };
   const vals = Object.values(s.res);
   const o = vals.filter(v => v === 'o').length, x = vals.filter(v => v === 'x').length;
   const ngIds = s.ids.filter(k => s.res[k] === 'x');
-  const left = revPool(reverseRegion, true).map(it => it.id);
+  const region = s.region || reverseRegion;
+  reverseRegion = region;   // ここから始める出題は、この範囲で数える
+  const left = revPool(region, true).map(it => it.id);
+  const allNg = revNgIds(region);
+  const saved = stopped ? revSavedSession() : null;
+  const head = stopped
+    ? '<div class="stamp-big rev-stop-stamp">止</div>' +
+      '<div style="font-size:17px; margin-bottom:8px; font-weight:700;">逆引きドリル（' + revEsc(s.label || '') + '）を途中でやめました</div>' +
+      '<div style="font-size:13px; color:#5B5346; margin-bottom:6px;">' + (saved ? (saved.i > 0 ? saved.i + '／' + saved.ids.length + '件まで進みました。' : '1件目でやめました（全' + saved.ids.length + '件）。') + '続きはいつでも再開できます。' : '') + '</div>'
+    : '<div class="stamp-big">了</div>' +
+      '<div style="font-size:17px; margin-bottom:8px; font-weight:700;">逆引きドリル（' + revEsc(s.label || '') + '）が一周しました</div>';
+  const tally = x > 0 ? '<div style="font-size:13px; color:#6F2D22; margin-bottom:6px;">今回は' + x + '件 答えられませんでした（◯ ' + o + '件）</div>'
+    : o > 0 ? '<div style="font-size:13px; color:#6F8F5B; margin-bottom:6px;">今回はすべて答えられました（◯ ' + o + '件）</div>' : '';
   area.innerHTML = '<div class="back-link" id="reverseBackLink">← 逆引きドリルの最初へ</div>' +
-    '<div class="card complete-card">' +
-      '<div class="stamp-big">了</div>' +
-      '<div style="font-size:17px; margin-bottom:8px; font-weight:700;">逆引きドリル（' + revEsc(s.label || '') + '）が一周しました</div>' +
-      (x > 0 ? '<div style="font-size:13px; color:#6F2D22; margin-bottom:6px;">今回は' + x + '件 答えられませんでした（◯ ' + o + '件）</div>'
-        : o > 0 ? '<div style="font-size:13px; color:#6F8F5B; margin-bottom:6px;">今回はすべて答えられました（◯ ' + o + '件）</div>' : '') +
+    '<div class="card complete-card">' + head + tally +
       '<div class="btn-row" style="justify-content:center;">' +
+        (saved ? '<button class="btn" id="revResumeBtn2">▶ 続きから再開（' + (saved.i + 1) + '件目から）</button>' : '') +
         (ngIds.length ? '<button class="btn btn-correct" id="revAgainBtn">今回間違えた遺産だけもう一度（' + ngIds.length + '件）</button>' : '') +
-        (left.length ? '<button class="btn" id="revLeftBtn" style="background:#4F6B42; border-color:#4F6B42;">まだ◯にしていない遺産を出す（' + left.length + '件）</button>' : '') +
+        (allNg.length && allNg.length !== ngIds.length ? '<button class="btn btn-correct" id="revAllNgBtn">✕ 間違えた遺産をすべて答える（' + allNg.length + '件）</button>' : '') +
+        (!stopped && left.length ? '<button class="btn" id="revLeftBtn" style="background:#4F6B42; border-color:#4F6B42;">まだ◯にしていない遺産を出す（' + left.length + '件）</button>' : '') +
         '<button class="btn btn-outline" id="revHomeBtn">逆引きドリルの最初へ</button>' +
         '<button class="btn" id="revListBtn">資産一覧に戻る</button>' +
       '</div>' +
     '</div>';
+  const regionLabel = region === 'all' ? '全部' : region;
   document.getElementById('reverseBackLink').onclick = () => renderReverseHome();
   document.getElementById('revHomeBtn').onclick = () => renderReverseHome();
   document.getElementById('revListBtn').onclick = () => { view = 'list'; renderList(); };
+  const rs = document.getElementById('revResumeBtn2');
+  if (rs) rs.onclick = resumeReverseDrill;
   const ag = document.getElementById('revAgainBtn');
   if (ag) ag.onclick = () => { startReverseDrill(ngIds, (s.label || '').replace(/・間違えた遺産$/, '') + '・間違えた遺産'); window.scrollTo(0, 0); };
+  const an = document.getElementById('revAllNgBtn');
+  if (an) an.onclick = () => { startReverseDrill(allNg, regionLabel + '・間違えた遺産'); window.scrollTo(0, 0); };
   const lb = document.getElementById('revLeftBtn');
-  if (lb) lb.onclick = () => { startReverseDrill(left, reverseRegion === 'all' ? '全部' : reverseRegion); window.scrollTo(0, 0); };
+  if (lb) lb.onclick = () => { startReverseDrill(left, regionLabel); window.scrollTo(0, 0); };
 }
 
 function renderList() {
@@ -41132,7 +41215,6 @@ function renderList() {
   const r2Of = item => (r2Counts && r2Counts.get(item.category + '|' + item.topic)) || { left: 0 };
 
   html += renderRoadmapBoard();
-  html += renderReverseEntry();
 
   // 苦手・ブックマーク・低正答率のボタンは、上の4つの数字（renderStats）に統合した（2026/11/21）
 
@@ -41278,8 +41360,6 @@ function renderList() {
   document.querySelectorAll('.r2set-card').forEach(b => {
     b.onclick = () => openRound2Set(Number(b.getAttribute('data-set')));
   });
-  const revBtn = document.getElementById('reverseEntryBtn');
-  if (revBtn) revBtn.onclick = () => renderReverseHome();
   document.querySelectorAll('#topicGrid .topic-card').forEach(card => {
     card.onclick = () => {
       // 2周目で絞り込んでいるときは、そのトピックの2周目（解説→「問題へ」→残りの問題）を開く
@@ -43343,7 +43423,7 @@ async function runDriveRestore(file) {
 }
 
 // 選んだ時点で本当に上書きしてよいか、1段だけ確認を挟む
-function confirmRestore(file, meta, nowAnswered, nowRound2, showR2) {
+function confirmRestore(file, meta, nowAnswered, nowRound2, showR2, nowRev, showRev) {
   const backupArea = document.getElementById('backupArea');
   const diff = meta.answered === null ? null : meta.answered - nowAnswered;
   let diffText = diff === null ? ''
@@ -43357,13 +43437,21 @@ function confirmRestore(file, meta, nowAnswered, nowRound2, showR2) {
       : d2 < 0 ? '　⚠ 2周目が今より <b>' + Math.abs(d2) + '問</b> 少ない状態に戻ります'
       : '　（2周目は今より ' + d2 + '問 多い状態です）');
   }
+  // 逆引きドリルも、○×を付けた遺産の数で比べる
+  if (showRev && meta.rev && nowRev) {
+    const dv = meta.rev.n - nowRev.n;
+    diffText += (diffText ? '<br>' : '') + (dv === 0 ? '　（逆引きも今と同じ件数です）'
+      : dv < 0 ? '　⚠ 逆引きが今より <b>' + Math.abs(dv) + '件</b> 少ない状態に戻ります'
+      : '　（逆引きは今より ' + dv + '件 多い状態です）');
+  }
   backupArea.style.display = 'block';
   backupArea.innerHTML =
     '<div class="backup-box">' +
       '<div class="backup-box-label">この時点に戻します。今の進捗は上書きされます。</div>' +
       '<div class="restore-confirm-target">' + (meta.when || file.title) +
         (meta.answered === null ? '' : '　解答済 <b>' + meta.answered + '</b> 問') +
-        (showR2 && meta.round2 !== null && meta.round2 !== undefined ? '・2周目 <b>' + meta.round2 + '</b> 問' : '') + '</div>' +
+        (showR2 && meta.round2 !== null && meta.round2 !== undefined ? '・2周目 <b>' + meta.round2 + '</b> 問' : '') +
+        (showRev && meta.rev ? '・' + revLine(meta.rev) : '') + '</div>' +
       (diffText ? '<div class="restore-confirm-diff">' + diffText + '</div>' : '') +
       '<div class="btn-row" style="margin-top:10px;">' +
         '<button class="btn" id="driveRestoreConfirmBtn">上書きして復元する</button>' +
@@ -43398,6 +43486,8 @@ async function openRestorePanel() {
   const nowRound2 = (progress.round2Ids || []).length;
   // 2周目の間（または2周目を解いた記録がある間）は、2周目の数も出す
   const showR2 = isRound2Active() || nowRound2 > 0;
+  const nowRev = revBackupCounts(progress);
+  const showRev = nowRev.n > 0;
 
   // 直近1週間のものだけを最大10件。1週間以内が1件も無い場合は、
   // 復元手段が無くなってしまうので直近の分をそのまま出す。
@@ -43418,7 +43508,8 @@ async function openRestorePanel() {
         '<span class="restore-row-when">' + (meta.when || f.title) + (i === 0 ? '<span class="restore-row-latest">最新</span>' : '') + '</span>' +
         '<span class="restore-row-count" id="restoreCount' + i + '">' +
           snapshotCountHtml(meta.answered === null && typeof f.__answered === 'number' ? f.__answered : meta.answered,
-            meta.round2 === null && typeof f.__round2 === 'number' ? f.__round2 : meta.round2, showR2) +
+            meta.round2 === null && typeof f.__round2 === 'number' ? f.__round2 : meta.round2, showR2,
+            meta.rev || f.__rev, showRev) +
         '</span>' +
       '</button>';
     });
@@ -43428,7 +43519,7 @@ async function openRestorePanel() {
     backupArea.innerHTML =
       '<div class="backup-box">' +
         '<div class="backup-box-label">どの時点に戻しますか？（現在の解答済は <b>' + nowAnswered + '</b> 問' +
-          (showR2 ? '・2周目 <b>' + nowRound2 + '</b> 問' : '') + '）</div>' +
+          (showR2 ? '・2周目 <b>' + nowRound2 + '</b> 問' : '') + (showRev ? '・' + revLine(nowRev) : '') + '）</div>' +
         '<div class="restore-list">' + rows + '</div>' +
         (note ? '<div class="restore-list-note">' + note + '</div>' : '') +
         '<div class="btn-row" style="margin-top:10px;"><button class="btn btn-outline" id="driveRestoreCancelBtn">キャンセル</button></div>' +
@@ -43441,7 +43532,8 @@ async function openRestorePanel() {
         // 名前に無くて後から数えた分は、そちらを使う
         if (meta.answered === null && typeof f.__answered === 'number') meta.answered = f.__answered;
         if (meta.round2 === null && typeof f.__round2 === 'number') meta.round2 = f.__round2;
-        confirmRestore(f, meta, nowAnswered, nowRound2, showR2);
+        if (!meta.rev && f.__rev) meta.rev = f.__rev;
+        confirmRestore(f, meta, nowAnswered, nowRound2, showR2, nowRev, showRev);
       };
     });
   };
@@ -43450,20 +43542,21 @@ async function openRestorePanel() {
   const fillMissingCounts = async () => {
     for (let i = 0; i < list.length; i++) {
       const m0 = parseSnapshotMeta(list[i].title);
-      if (m0.answered !== null && (!showR2 || m0.round2 !== null)) continue;
+      if (m0.answered !== null && (!showR2 || m0.round2 !== null) && (!showRev || m0.rev)) continue;
       const cell = document.getElementById('restoreCount' + i);
       if (!cell || cell.dataset.done === '1') continue;
       try {
         const n = await fetchSnapshotCounts(list[i].id);
         list[i].__answered = n.answered;
         list[i].__round2 = n.round2;
+        list[i].__rev = n.rev;
         const c = document.getElementById('restoreCount' + i);
-        if (c) { c.innerHTML = snapshotCountHtml(n.answered, n.round2, showR2); c.dataset.done = '1'; }
+        if (c) { c.innerHTML = snapshotCountHtml(n.answered, n.round2, showR2, n.rev, showRev); c.dataset.done = '1'; }
       } catch (e) {
         const c = document.getElementById('restoreCount' + i);
         if (c) {
           c.innerHTML = m0.answered === null ? '<span class="restore-row-dim">—</span>'
-            : '解答済 <b>' + m0.answered + '</b> 問<span class="restore-row-r2 restore-row-dim">2周目 —</span>';
+            : snapshotCountHtml(m0.answered, m0.round2, showR2, m0.rev || null, showRev).replace('2周目 確認中…', '2周目 —');
           c.dataset.done = '1';
         }
       }
@@ -43737,6 +43830,13 @@ document.getElementById('cheatsheetLink').onclick = () => {
   view = 'cheatsheet';
   renderCheatSheetView();
 };
+// ★逆引きドリルの入口は、直前ノートの横（2026/12/7・利用者「逆引きドリルは、直前ノートの横において」）。以前はホームの合格ロードマップの下
+(function () {
+  const b = document.getElementById('reverseLink');
+  if (!b) return;
+  if (!hasReverseDrill()) { b.style.display = 'none'; return; }
+  b.onclick = () => renderReverseHome();
+})();
 
 function renderCheatSheetView() {
   window.scrollTo(0, 0);
@@ -44377,6 +44477,9 @@ async function init() {
           else openRound2Picker();
           return;
         }
+      } else if (session.type === 'reverse') {
+        // 逆引きドリル：途中の遺産から（一周していたら逆引きドリルの最初の画面）
+        if (revSavedSession()) { resumeReverseDrill(); return; }
       } else if (session.type === 'weak') {
         if (weakPool().length > 0) { openWeakReview(session.qid, session.pos); return; }
       } else if (session.type === 'bookmark') {
