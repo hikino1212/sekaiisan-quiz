@@ -20,7 +20,7 @@
 //
 // ⚠ `sw.js` 自身がHTTPキャッシュに残ると更新が遅れるので、
 //   登録側で `updateViaCache: 'none'` を付けている（app.js の registerServiceWorker）。
-const VERSION = '2026-12-07 21:15';
+const VERSION = '2026-12-07 21:48';
 const CACHE = 'sekaiisan-' + VERSION;
 
 // './' は配信先のディレクトリ（＝index.html）。PDF.js はページを送るのに要る。
